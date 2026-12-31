@@ -1,5 +1,3 @@
-"use client";
-
 import { LinkNotice } from "@/components/link-notice";
 import { MicDock } from "@/components/mic-dock";
 import { NowPlaying } from "@/components/now-playing";

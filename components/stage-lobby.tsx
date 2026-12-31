@@ -1,5 +1,3 @@
-"use client";
-
 import { LyricTitle } from "@/components/lyric-title";
 import { RoomQr } from "@/components/room-qr";
 import type { RoomCode } from "@/lib/room";

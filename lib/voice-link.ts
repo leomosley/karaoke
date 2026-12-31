@@ -1,5 +1,4 @@
-import type { DataConnection } from "peerjs";
-import { z } from "zod";
+import * as z from "zod/mini";
 import { BLOCK_FRAMES } from "@/lib/voice-packet";
 
 const VOICE_CHANNEL_ID = 100;
@@ -17,8 +16,8 @@ const MIC_CONSTRAINTS = {
 export const VOICE_LABEL = "voice";
 
 export const voiceFormatSchema = z.object({
-  sampleRate: z.number().min(8000).max(192000),
-  captureSeconds: z.number().min(0).max(1),
+  sampleRate: z.number().check(z.gte(8000), z.lte(192000)),
+  captureSeconds: z.number().check(z.gte(0), z.lte(1)),
 });
 
 export type VoiceFormat = z.infer<typeof voiceFormatSchema>;
@@ -109,10 +108,4 @@ export const measureRoute = async (connection: RTCPeerConnection): Promise<Voice
       (id === pair.localCandidateId || id === pair.remoteCandidateId) && candidateType === "relay",
   );
   return { transitSeconds: pair.currentRoundTripTime / 2, isRelayed };
-};
-
-export const closeWhenLinkDrops = (connection: DataConnection): void => {
-  connection.on("iceStateChanged", (state) => {
-    if (state === "disconnected" || state === "failed") connection.close();
-  });
 };

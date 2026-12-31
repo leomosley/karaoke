@@ -1,7 +1,6 @@
 node_modules
-.next
+dist
 .vercel
 .env*
-next-env.d.ts
 *.tsbuildinfo
 public/worklets

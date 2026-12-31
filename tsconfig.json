@@ -16,31 +16,24 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "jsx": "react-jsx",
-    "incremental": true,
     "types": [
       "node",
-      "youtube"
-    ],
-    "plugins": [
-      {
-        "name": "next"
-      }
+      "youtube",
+      "vite/client"
     ],
     "paths": {
       "@/*": [
         "./*"
       ]
     },
-    "allowJs": true
+    "jsxImportSource": "preact"
   },
   "include": [
-    "next-env.d.ts",
     "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    "**/*.tsx"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "dist"
   ]
 }

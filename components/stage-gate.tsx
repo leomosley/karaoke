@@ -1,7 +1,4 @@
-"use client";
-
-import Link from "next/link";
-import { useState } from "react";
+import { useState } from "preact/hooks";
 import { LyricTitle } from "@/components/lyric-title";
 import { StageScreen } from "@/components/stage-screen";
 import { createMixer, type Mixer } from "@/lib/mixer";
@@ -32,9 +29,9 @@ export function StageGate() {
         >
           Start on this screen
         </button>
-        <Link href="/join" className="py-3 text-lg font-extrabold underline underline-offset-4">
+        <a href="/join" className="py-3 text-lg font-extrabold underline underline-offset-4">
           Join from a phone
-        </Link>
+        </a>
       </div>
     </main>
   );

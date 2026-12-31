@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { songSchema, type Song } from "@/lib/song";
+import { songSchema, type Song } from "./song.js";
 
 const SEARCH_URL = "https://www.youtube.com/youtubei/v1/search?prettyPrint=false";
 const VIDEOS_ONLY = "EgIQAQ==";

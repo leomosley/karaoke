@@ -1,13 +1,11 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 const CODE_LENGTH = 4;
 
 export const roomCodeSchema = z
   .string()
-  .trim()
-  .toUpperCase()
-  .regex(new RegExp(`^[${ALPHABET}]{${CODE_LENGTH}}$`))
+  .check(z.trim(), z.toUpperCase(), z.regex(new RegExp(`^[${ALPHABET}]{${CODE_LENGTH}}$`)))
   .brand<"RoomCode">();
 
 export type RoomCode = z.infer<typeof roomCodeSchema>;

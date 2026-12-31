@@ -1,21 +1,30 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "preact/hooks";
+import type { QueueEntry } from "@/lib/party";
 import { loadYouTubeApi } from "@/lib/youtube-iframe";
 
+const PLAYER_VARS: YT.PlayerVars = {
+  autoplay: 1,
+  controls: 0,
+  disablekb: 1,
+  iv_load_policy: 3,
+  playsinline: 1,
+  rel: 0,
+};
+
 export function YouTubePlayer({
-  videoId,
+  entry,
   isPaused,
   onEnd,
   onFailure,
 }: {
-  readonly videoId: string;
+  readonly entry: QueueEntry;
   readonly isPaused: boolean;
   readonly onEnd: () => void;
   readonly onFailure: () => void;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const callbacks = useRef({ onEnd, onFailure });
+  const loadedEntryId = useRef<string | null>(null);
   const [player, setPlayer] = useState<YT.Player | null>(null);
 
   useEffect(() => {
@@ -34,13 +43,9 @@ export function YouTubePlayer({
         created = new api.Player(mount, {
           width: "100%",
           height: "100%",
-          videoId,
-          playerVars: { autoplay: 1, controls: 0, disablekb: 1, iv_load_policy: 3, playsinline: 1, rel: 0 },
+          playerVars: PLAYER_VARS,
           events: {
-            onReady: ({ target }) => {
-              target.playVideo();
-              setPlayer(target);
-            },
+            onReady: ({ target }) => setPlayer(target),
             onStateChange: ({ data }) => {
               if (data === api.PlayerState.ENDED) callbacks.current.onEnd();
             },
@@ -56,12 +61,17 @@ export function YouTubePlayer({
       isCancelled = true;
       created?.destroy();
     };
-  }, [videoId]);
+  }, []);
 
   useEffect(() => {
-    if (isPaused) player?.pauseVideo();
-    else player?.playVideo();
-  }, [player, isPaused]);
+    if (player === null) return;
+    if (loadedEntryId.current !== entry.id) {
+      loadedEntryId.current = entry.id;
+      player.loadVideoById(entry.song.videoId);
+    }
+    if (isPaused) player.pauseVideo();
+    else player.playVideo();
+  }, [player, entry, isPaused]);
 
   return <div ref={container} className="min-h-0 flex-1 bg-black" />;
 }

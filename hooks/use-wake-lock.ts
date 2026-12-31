@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect } from "react";
+import { useEffect } from "preact/hooks";
 
 export function useWakeLock(): void {
   useEffect(() => {

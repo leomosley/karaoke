@@ -1,18 +1,18 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { songSchema } from "@/lib/song";
 
 const MAX_QUEUE_LENGTH = 100;
 
 export const mixSchema = z.object({
-  volume: z.number().min(0).max(1),
-  echo: z.number().min(0).max(1),
+  volume: z.number().check(z.gte(0), z.lte(1)),
+  echo: z.number().check(z.gte(0), z.lte(1)),
 });
 
 export type Mix = z.infer<typeof mixSchema>;
 
 export const DEFAULT_MIX: Mix = { volume: 0.6, echo: 0 };
 
-export const singerNameSchema = z.string().trim().min(1).max(24);
+export const singerNameSchema = z.string().check(z.trim(), z.minLength(1), z.maxLength(24));
 
 const singerSchema = z.object({
   id: z.string(),
@@ -29,10 +29,10 @@ const entrySchema = z.object({
 });
 
 export const partySchema = z.object({
-  current: entrySchema.nullable(),
-  queue: z.array(entrySchema).readonly(),
+  current: z.nullable(entrySchema),
+  queue: z.readonly(z.array(entrySchema)),
   isPaused: z.boolean(),
-  singers: z.array(singerSchema).readonly(),
+  singers: z.readonly(z.array(singerSchema)),
 });
 
 export type Singer = z.infer<typeof singerSchema>;

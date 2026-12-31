@@ -1,5 +1,3 @@
-"use client";
-
 import { MicMeter } from "@/components/mic-meter";
 import { RoomQr } from "@/components/room-qr";
 import type { Mixer } from "@/lib/mixer";

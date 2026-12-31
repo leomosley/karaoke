@@ -8,7 +8,7 @@ export function NowPlaying({
   onCommand,
 }: {
   readonly party: Party;
-  readonly singerId: string | null;
+  readonly singerId: string;
   readonly onCommand: (command: Command) => void;
 }) {
   const { current, isPaused } = party;

@@ -114,8 +114,14 @@ export const createMixer = async (
   const mixes = new Map<string, Mix>();
   const echoBus = createEcho(context, output);
 
+  const sleepWhenSilent = (): void => {
+    if (voices.size === 0) void context.suspend();
+  };
+  sleepWhenSilent();
+
   return {
     connect: (singerId, line) => {
+      void context.resume();
       voices.get(singerId)?.close();
       const voice = createVoice(context, { output, echoBus }, line);
       voice.applyMix(mixes.get(singerId) ?? DEFAULT_MIX);
@@ -124,6 +130,7 @@ export const createMixer = async (
         if (voices.get(singerId) !== voice) return;
         voice.close();
         voices.delete(singerId);
+        sleepWhenSilent();
       };
     },
     setMix: (singerId, mix) => {

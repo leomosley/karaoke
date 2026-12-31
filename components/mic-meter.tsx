@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { Mixer, VoiceDelay } from "@/lib/mixer";
 import type { Singer } from "@/lib/party";
 
@@ -20,19 +18,21 @@ export function MicMeter({ singer, mixer }: { readonly singer: Singer; readonly 
   const [delay, setDelay] = useState<VoiceDelay | null>(null);
 
   useEffect(() => {
+    if (!singer.isLive) return setDelay(null);
     const poll = setInterval(
       () => void mixer.measureDelay(singer.id).then(setDelay, () => setDelay(null)),
       DELAY_POLL_MS,
     );
     return () => clearInterval(poll);
-  }, [mixer, singer.id]);
+  }, [mixer, singer.id, singer.isLive]);
 
   useEffect(() => {
+    if (!singer.isLive) return fill.current?.style.setProperty("transform", "scaleY(0)");
     const draw = (): void =>
       fill.current?.style.setProperty("transform", `scaleY(${mixer.level(singer.id)})`);
     const timer = setInterval(draw, LEVEL_POLL_MS);
     return () => clearInterval(timer);
-  }, [mixer, singer.id]);
+  }, [mixer, singer.id, singer.isLive]);
 
   return (
     <li className="flex items-center gap-3">

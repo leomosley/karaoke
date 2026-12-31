@@ -1,10 +1,10 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const songSchema = z.object({
-  videoId: z.string().regex(/^[\w-]{11}$/),
-  title: z.string().min(1).max(300),
-  channel: z.string().max(200),
-  duration: z.string().max(12),
+  videoId: z.string().check(z.regex(/^[\w-]{11}$/)),
+  title: z.string().check(z.minLength(1), z.maxLength(300)),
+  channel: z.string().check(z.maxLength(200)),
+  duration: z.string().check(z.maxLength(12)),
 });
 
 export const songsSchema = z.array(songSchema);

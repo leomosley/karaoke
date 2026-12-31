@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "preact/hooks";
 import { songsSchema, type Song } from "@/lib/song";
 
 const DEBOUNCE_MS = 350;

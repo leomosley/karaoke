@@ -1,6 +1,4 @@
-"use client";
-
-import { useState } from "react";
+import { useState } from "preact/hooks";
 
 export function MixSlider({
   label,
@@ -22,9 +20,9 @@ export function MixSlider({
         max={1}
         step={0.05}
         value={draft}
-        onChange={(event) => {
-          setDraft(event.target.valueAsNumber);
-          onChange(event.target.valueAsNumber);
+        onInput={(event) => {
+          setDraft(event.currentTarget.valueAsNumber);
+          onChange(event.currentTarget.valueAsNumber);
         }}
         className="h-8 w-full accent-wipe"
       />

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-dela);
-  --font-sans: var(--font-rounded);
+  --font-display: "Dela Gothic One", sans-serif;
+  --font-sans: "M PLUS Rounded 1c", sans-serif;
 }
 
 @theme {

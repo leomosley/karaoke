@@ -1,6 +1,4 @@
-"use client";
-
-import { useCallback, useState } from "react";
+import { useCallback, useState } from "preact/hooks";
 import { StageBar } from "@/components/stage-bar";
 import { StageLobby } from "@/components/stage-lobby";
 import { YouTubePlayer } from "@/components/youtube-player";
@@ -32,8 +30,7 @@ export function StageScreen({ mixer }: { readonly mixer: Mixer }) {
         <StageLobby room={room} />
       ) : (
         <YouTubePlayer
-          key={current.id}
-          videoId={current.song.videoId}
+          entry={current}
           isPaused={party.isPaused}
           onEnd={handleEnd}
           onFailure={handleFailure}

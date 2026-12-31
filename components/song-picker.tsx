@@ -1,6 +1,4 @@
-"use client";
-
-import { useState } from "react";
+import { useState } from "preact/hooks";
 import { QueueList } from "@/components/queue-list";
 import { SearchResults } from "@/components/search-results";
 import { useSongSearch } from "@/hooks/use-song-search";
@@ -35,7 +33,7 @@ export function SongPicker({
         <input
           type="search"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onInput={(event) => setQuery(event.currentTarget.value)}
           placeholder="Search song or artist"
           aria-label="Search song or artist"
           maxLength={100}

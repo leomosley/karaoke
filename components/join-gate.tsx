@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useState, type FormEvent } from "react";
+import { useState } from "preact/hooks";
 import { LyricTitle } from "@/components/lyric-title";
 import { RemoteScreen } from "@/components/remote-screen";
 import { singerNameSchema } from "@/lib/party";
@@ -13,13 +11,11 @@ type Session = { readonly room: RoomCode; readonly name: string };
 
 export function JoinGate({ initialRoom }: { readonly initialRoom: string }) {
   const [code, setCode] = useState(initialRoom);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) ?? "");
   const [error, setError] = useState<string | null>(null);
   const [session, setSession] = useState<Session | null>(null);
 
-  useEffect(() => setName(localStorage.getItem(NAME_KEY) ?? ""), []);
-
-  const join = (event: FormEvent): void => {
+  const join = (event: Event): void => {
     event.preventDefault();
     const room = roomCodeSchema.safeParse(code);
     const singer = singerNameSchema.safeParse(name);
@@ -41,7 +37,7 @@ export function JoinGate({ initialRoom }: { readonly initialRoom: string }) {
           Your name
           <input
             value={name}
-            onChange={(event) => setName(event.target.value)}
+            onInput={(event) => setName(event.currentTarget.value)}
             maxLength={24}
             autoComplete="nickname"
             className={FIELD}
@@ -51,11 +47,11 @@ export function JoinGate({ initialRoom }: { readonly initialRoom: string }) {
           Code on the TV
           <input
             value={code}
-            onChange={(event) => setCode(event.target.value.toUpperCase())}
+            onInput={(event) => setCode(event.currentTarget.value.toUpperCase())}
             maxLength={4}
             autoComplete="off"
             autoCapitalize="characters"
-            spellCheck={false}
+            spellcheck={false}
             className={`${FIELD} tracking-[0.3em]`}
           />
         </label>

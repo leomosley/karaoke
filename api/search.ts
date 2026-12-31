@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { searchKaraoke } from "@/lib/youtube";
+import { searchKaraoke } from "../lib/youtube.js";
 
 const querySchema = z.string().trim().min(2).max(100);
 
