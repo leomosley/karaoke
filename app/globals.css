@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-dela);
+  --font-sans: var(--font-rounded);
+}
+
+@theme {
+  --color-screen: #1626c9;
+  --color-deep: #0c1580;
+  --color-ink: #070b3d;
+  --color-wipe: #ffe500;
+  --color-live: #ff4b3e;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-screen);
+  color: white;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-wipe);
+  outline-offset: 3px;
+}
+
+.lyric {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.14em var(--color-ink);
+}
+
+.lyric-wipe {
+  clip-path: inset(-20% 100% -20% -5%);
+  animation: wipe 3s linear forwards;
+}
+
+@keyframes wipe {
+  10% {
+    clip-path: inset(-20% 100% -20% -5%);
+  }
+  65%,
+  100% {
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lyric-wipe {
+    animation: none;
+    clip-path: none;
+  }
+}
